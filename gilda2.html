@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>گیلدا شاپ</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --pink-dark:#9b5b78;
+  --pink:#e8a8c2;
+  --pink-light:#f8dce8;
+  --rose:#d9789d;
+  --rose-hover:#c9658b;
+  --cream:#fffafd;
+  --white:#fff;
+  --text:#493a42;
+  --muted:#8f7d86;
+  --line:#f0dce5;
+  --gold:#d6a85f;
+  --danger:#d9536f;
+  --success:#69a77a;
+  --radius:18px;
+  --shadow:0 8px 25px rgba(155,91,120,.10);
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:"Vazirmatn",sans-serif;
+  background:
+    radial-gradient(circle at top right,#ffeaf3 0,transparent 28%),
+    var(--cream);
+  color:var(--text);
+}
+
+button,input,select{font-family:inherit}
+
+button{
+  cursor:pointer;
+  border:0;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.hidden{display:none!important}
+
+/* HEADER */
+
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,250,253,.95);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.header-top{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:22px;
+  font-weight:900;
+  color:var(--pink-dark);
+  white-space:nowrap;
+}
+
+.logo-icon{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:linear-gradient(135deg,#f8dce8,#ffd3e5);
+  box-shadow:0 5px 15px rgba(217,120,157,.15);
+}
+
+.logo-icon svg{
+  width:28px;
+  height:28px;
+}
+
+.search-box{
+  flex:1;
+  display:flex;
+  max-width:600px;
+  margin:auto;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+}
+
+.search-box input{
+  flex:1;
+  border:0;
+  outline:0;
+  padding:12px 15px;
+  font-size:14px;
+}
+
+.search-box button,
+.primary-btn{
+  background:var(--rose);
+  color:white;
+  border-radius:10px;
+  padding:10px 17px;
+  font-weight:700;
+}
+
+.search-box button:hover,
+.primary-btn:hover{
+  background:var(--rose-hover);
+}
+
+.header-actions{
+  display:flex;
+  gap:8px;
+}
+
+.icon-btn{
+  position:relative;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  color:var(--pink-dark);
+}
+
+.cart-count{
+  position:absolute;
+  top:-7px;
+  left:-5px;
+  min-width:20px;
+  height:20px;
+  border-radius:50%;
+  background:var(--rose);
+  color:white;
+  font-size:10px;
+  display:grid;
+  place-items:center;
+}
+
+/* CATEGORY */
+
+.category-section{
+  max-width:1200px;
+  margin:auto;
+  padding:25px 20px 5px;
+}
+
+.category-title{
+  margin-bottom:14px;
+  font-weight:900;
+  color:var(--pink-dark);
+}
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.category-card{
+  aspect-ratio:16/9;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:10px;
+  font-size:13px;
+  font-weight:800;
+  color:var(--pink-dark);
+  transition:.2s;
+}
+
+.category-card:hover,
+.category-card.active{
+  background:var(--pink-light);
+  transform:translateY(-2px);
+}
+
+/* MAIN */
+
+.section{
+  max-width:1200px;
+  margin:auto;
+  padding:30px 20px 60px;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.title-area h2{
+  margin:0;
+  color:var(--pink-dark);
+  font-size:25px;
+}
+
+.title-area p{
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.sort-box select{
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:white;
+  color:var(--text);
+}
+
+/* PRODUCTS */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+}
+
+.thumb{
+  position:relative;
+  aspect-ratio:1;
+  overflow:hidden;
+  background:var(--pink-light);
+}
+
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.badge{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:var(--rose);
+  color:white;
+  border-radius:20px;
+  padding:4px 9px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.card-body{
+  padding:14px;
+}
+
+.brand{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.product-name{
+  display:block;
+  margin:5px 0;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.7;
+}
+
+.rating{
+  color:var(--gold);
+  font-size:12px;
+}
+
+.price-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:8px;
+  margin-top:12px;
+}
+
+.price{
+  font-weight:900;
+  color:var(--pink-dark);
+}
+
+.old-price{
+  display:block;
+  color:#aaa;
+  text-decoration:line-through;
+  font-size:10px;
+}
+
+.small-btn{
+  background:var(--rose);
+  color:white;
+  border-radius:9px;
+  padding:8px 12px;
+  font-size:11px;
+  font-weight:800;
+}
+
+/* MODAL */
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(50,30,40,.45);
+  z-index:500;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modal-box{
+  width:min(650px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:white;
+  border-radius:20px;
+  padding:22px;
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  top:12px;
+  left:12px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--pink-light);
+  color:var(--pink-dark);
+}
+
+/* PRODUCT DETAIL */
+
+.detail{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.detail img{
+  width:100%;
+  border-radius:16px;
+}
+
+.detail h2{
+  color:var(--pink-dark);
+}
+
+.detail-price{
+  color:var(--rose);
+  font-size:23px;
+  font-weight:900;
+  margin:20px 0;
+}
+
+.qty{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:15px 0;
+}
+
+.qty button{
+  width:32px;
+  height:32px;
+  border-radius:8px;
+  background:var(--pink-light);
+  color:var(--pink-dark);
+  font-weight:900;
+}
+
+/* CART */
+
+.cart-item{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.cart-item img{
+  width:70px;
+  height:70px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.cart-info{
+  flex:1;
+}
+
+.remove-btn{
+  color:var(--danger);
+  background:none;
+}
+
+.total{
+  display:flex;
+  justify-content:space-between;
+  margin-top:20px;
+  font-weight:900;
+  font-size:18px;
+}
+
+/* FORMS */
+
+.form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.form input,
+.form textarea,
+.form select{
+  width:100%;
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  outline:0;
+}
+
+.form textarea{
+  min-height:90px;
+  resize:vertical;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus{
+  border-color:var(--pink);
+}
+
+/* ACCOUNT */
+
+.account-header{
+  background:linear-gradient(135deg,#fff0f6,#f8dce8);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+.order-box{
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:12px;
+}
+
+.order-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.status{
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:800;
+  background:var(--pink-light);
+  color:var(--pink-dark);
+}
+
+/* ADMIN */
+
+.admin-layout{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  min-height:80vh;
+}
+
+.admin-side{
+  background:#fff;
+  border-left:1px solid var(--line);
+  padding:20px;
+}
+
+.admin-side h2{
+  color:var(--pink-dark);
+}
+
+.admin-side button{
+  display:block;
+  width:100%;
+  text-align:right;
+  background:none;
+  padding:12px;
+  border-radius:10px;
+  color:var(--text);
+  margin:5px 0;
+}
+
+.admin-side button:hover,
+.admin-side button.active{
+  background:var(--pink-light);
+  color:var(--pink-dark);
+}
+
+.admin-content{
+  padding:25px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.stat{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:18px;
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.stat strong{
+  display:block;
+  margin-top:7px;
+  font-size:23px;
+  color:var(--pink-dark);
+}
+
+.table-wrap{
+  overflow:auto;
+  background:white;
+  border-radius:15px;
+  border:1px solid var(--line);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:700px;
+}
+
+th,td{
+  padding:13px;
+  border-bottom:1px solid var(--line);
+  text-align:right;
+  font-size:12px;
+}
+
+th{
+  color:var(--pink-dark);
+  background:#fff8fb;
+}
+
+.admin-actions button{
+  margin:2px;
+}
+
+/* LOGIN */
+
+.login-box{
+  max-width:420px;
+  margin:70px auto;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  box-shadow:var(--shadow);
+}
+
+.login-box h2{
+  color:var(--pink-dark);
+  text-align:center;
+}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#493a42;
+  color:white;
+  padding:12px 18px;
+  border-radius:12px;
+  z-index:1000;
+  transform:translateY(100px);
+  transition:.3s;
+}
+
+.toast.show{
+  transform:translateY(0);
+}
+
+/* FOOTER */
+
+footer{
+  background:#f7dce8;
+  padding:25px;
+  text-align:center;
+  color:#8f6275;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .categories{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px){
+  .header-top{flex-wrap:wrap}
+  .search-box{order:3;flex-basis:100%}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .detail{grid-template-columns:1fr}
+  .admin-layout{grid-template-columns:1fr}
+  .admin-side{border-left:0;border-bottom:1px solid var(--line)}
+  .stats{grid-template-columns:1fr}
+}
+
+@media(max-width:450px){
+  .grid{gap:10px}
+  .card-body{padding:10px}
+  .product-name{font-size:12px}
+  .price{font-size:12px}
+  .small-btn{padding:7px 9px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+
+    <a href="#" class="logo" onclick="showShop();return false;">
+      <span class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path
+            d="M20 3
+            C21.5 10 25 14.5 31 16
+            C25 17.5 21.5 21 20 27
+            C18.5 21 15 17.5 9 16
+            C15 14.5 18.5 10 20 3Z"
+            fill="#D9789D"/>
+          <path
+            d="M20 16
+            C21 21 24 24 29 25
+            C24 26 21 29 20 34
+            C19 29 16 26 11 25
+            C16 24 19 21 20 16Z"
+            fill="#E8A8C2"/>
+        </svg>
+      </span>
+      گیلدا شاپ
+    </a>
+
+    <div class="search-box">
+      <input id="searchInput" placeholder="دنبال محصول موردنظرت می‌گردی؟">
+      <button onclick="searchProducts()">جستجو</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+      <button class="icon-btn" onclick="openAccount()">
+        👤
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- SHOP -->
+
+<div id="shopPage">
+
+  <section class="category-section">
+
+    <div class="category-title">
+      دسته‌بندی محصولات
+    </div>
+
+    <div class="categories">
+
+      <button class="category-card active"
+              onclick="setCategory('all',this)">
+        ✨ همه محصولات
+      </button>
+
+      <button class="category-card"
+              onclick="setCategory('آرایشی',this)">
+        💄 لوازم آرایشی
+      </button>
+
+      <button class="category-card"
+              onclick="setCategory('مراقبتی',this)">
+        🌸 مراقبت پوست
+      </button>
+
+      <button class="category-card"
+              onclick="setCategory('فانتزی',this)">
+        🎀 محصولات فانتزی
+      </button>
+
+    </div>
+
+  </section>
+
+  <main class="section">
+
+    <div class="section-head">
+
+      <div class="title-area">
+        <h2>محصولات دوست‌داشتنی 💗</h2>
+        <p>انتخاب‌های جذاب و دوست‌داشتنی برای تو</p>
+      </div>
+
+      <div class="sort-box">
+        <select id="sortSelect" onchange="renderProducts()">
+          <option value="default">مرتب‌سازی پیش‌فرض</option>
+          <option value="price-asc">قیمت از کم به زیاد</option>
+          <option value="price-desc">قیمت از زیاد به کم</option>
+          <option value="rating-desc">امتیاز بیشتر</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+  </main>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <strong>گیلدا شاپ</strong>
+  <br>
+  با عشق و رنگ صورتی 💗
+</footer>
+
+
+<!-- MODALS -->
+
+<div class="modal" id="modal">
+  <div class="modal-box" id="modalContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* =========================
+   DATA
+========================= */
+
+const products = [
+
+  {
+    id:1,
+    name:"ست آرایشی صورتی",
+    brand:"Pink Beauty",
+    cat:"آرایشی",
+    price:185000,
+    old:219000,
+    rating:4.6,
+    emoji:"💄",
+    description:"یک ست آرایشی جذاب و کاربردی برای استفاده روزانه."
+  },
+
+  {
+    id:2,
+    name:"باکس مراقبت پوست",
+    brand:"Rose Care",
+    cat:"مراقبتی",
+    price:325000,
+    old:390000,
+    rating:4.8,
+    emoji:"🌸",
+    description:"باکس مراقبت پوست شامل محصولات مناسب روتین روزانه."
+  },
+
+  {
+    id:3,
+    name:"کیف کوچک فانتزی",
+    brand:"Lovely",
+    cat:"فانتزی",
+    price:145000,
+    old:175000,
+    rating:4.5,
+    emoji:"🎀",
+    description:"کیف کوچک و فانتزی مناسب لوازم شخصی و آرایشی."
+  },
+
+  {
+    id:4,
+    name:"پک زیبایی روزانه",
+    brand:"Pink Collection",
+    cat:"آرایشی",
+    price:270000,
+    old:null,
+    rating:4.7,
+    emoji:"💗",
+    description:"پک زیبایی روزانه برای داشتن یک استایل مرتب و دوست‌داشتنی."
+  },
+
+  {
+    id:5,
+    name:"ماسک صورت گل رز",
+    brand:"Rose Care",
+    cat:"مراقبتی",
+    price:99000,
+    old:125000,
+    rating:4.4,
+    emoji:"🌹",
+    description:"ماسک صورت با طراحی و رایحه الهام گرفته از گل رز."
+  },
+
+  {
+    id:6,
+    name:"آینه جیبی فانتزی",
+    brand:"Lovely",
+    cat:"فانتزی",
+    price:85000,
+    old:null,
+    rating:4.6,
+    emoji:"🪞",
+    description:"آینه جیبی کوچک و سبک برای همراه داشتن در کیف."
+  }
+
+];
+
+
+/* =========================
+   STORAGE
+========================= */
+
+let users =
+  JSON.parse(localStorage.getItem("gilda_users")) || [];
+
+let orders =
+  JSON.parse(localStorage.getItem("gilda_orders")) || [];
+
+let cart =
+  JSON.parse(localStorage.getItem("gilda_cart")) || [];
+
+let currentUser =
+  JSON.parse(localStorage.getItem("gilda_current_user")) || null;
+
+let currentCategory="all";
+let searchTerm="";
+
+
+/* =========================
+   HELPERS
+========================= */
+
+function save(){
+
+  localStorage.setItem(
+    "gilda_users",
+    JSON.stringify(users)
+  );
+
+  localStorage.setItem(
+    "gilda_orders",
+    JSON.stringify(orders)
+  );
+
+  localStorage.setItem(
+    "gilda_cart",
+    JSON.stringify(cart)
+  );
+
+  localStorage.setItem(
+    "gilda_current_user",
+    JSON.stringify(currentUser)
+  );
+
+}
+
+
+function toman(n){
+
+  return n.toLocaleString("fa-IR")+" تومان";
+
+}
+
+
+function imageFor(product){
+
+  const colors = {
+    "آرایشی":"ffe0ec",
+    "مراقبتی":"f7dce8",
+    "فانتزی":"ffd9e8"
+  };
+
+  const color =
+    colors[product.cat] || "f8dce8";
+
+  return `https://placehold.co/600x600/${color}/9b5b78?text=${encodeURIComponent(product.emoji)}`;
+
+}
+
+
+function stars(r){
+
+  const full=Math.round(r);
+
+  return "★".repeat(full)+"☆".repeat(5-full);
+
+}
+
+
+function toast(message){
+
+  const t=document.getElementById("toast");
+
+  t.textContent=message;
+
+  t.classList.add("show");
+
+  setTimeout(()=>{
+    t.classList.remove("show");
+  },2500);
+
+}
+
+
+function openModal(html){
+
+  document.getElementById("modalContent").innerHTML=html;
+
+  document.getElementById("modal").classList.add("show");
+
+}
+
+
+function closeModal(){
+
+  document.getElementById("modal").classList.remove("show");
+
+}
+
+
+document.getElementById("modal").addEventListener(
+  "click",
+  function(e){
+
+    if(e.target===this)
+      closeModal();
+
+  }
+);
+
+
+/* =========================
+   PRODUCTS
+========================= */
+
+function renderProducts(){
+
+  let list=products.filter(p=>{
+
+    const categoryMatch =
+      currentCategory==="all" ||
+      p.cat===currentCategory;
+
+    const query=searchTerm.toLowerCase();
+
+    const searchMatch =
+      !query ||
+      p.name.toLowerCase().includes(query) ||
+      p.brand.toLowerCase().includes(query);
+
+    return categoryMatch && searchMatch;
+
+  });
+
+  const sort =
+    document.getElementById("sortSelect").value;
+
+  if(sort==="price-asc")
+    list.sort((a,b)=>a.price-b.price);
+
+  if(sort==="price-desc")
+    list.sort((a,b)=>b.price-a.price);
+
+  if(sort==="rating-desc")
+    list.sort((a,b)=>b.rating-a.rating);
+
+
+  const grid=document.getElementById("productGrid");
+
+  if(!list.length){
+
+    grid.innerHTML=`
+      <div style="grid-column:1/-1;text-align:center;padding:50px">
+        🌷 محصولی پیدا نشد.
+      </div>
+    `;
+
+    return;
+
+  }
+
+
+  grid.innerHTML=list.map(p=>`
+
+    <article class="card">
+
+      <div class="thumb"
+           onclick="openProduct(${p.id})"
+           style="cursor:pointer">
+
+        <img src="${imageFor(p)}" alt="${p.name}">
+
+        ${
+          p.old
+          ? `<span class="badge">تخفیف</span>`
+          : ""
+        }
+
+      </div>
+
+      <div class="card-body">
+
+        <div class="brand">${p.brand}</div>
+
+        <a href="#" class="product-name"
+           onclick="openProduct(${p.id});return false;">
+          ${p.name}
+        </a>
+
+        <div class="rating">
+          ${stars(p.rating)}
+          <span style="color:#8f7d86">
+            ${p.rating}
+          </span>
+        </div>
+
+        <div class="price-row">
+
+          <div class="price">
+
+            ${
+              p.old
+              ? `<span class="old-price">${toman(p.old)}</span>`
+              : ""
+            }
+
+            ${toman(p.price)}
+
+          </div>
+
+          <button class="small-btn"
+                  onclick="openProduct(${p.id})">
+            مشاهده
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  `).join("");
+
+}
+
+
+function openProduct(id){
+
+  const p=products.find(x=>x.id===id);
+
+  openModal(`
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div class="detail">
+
+      <div>
+        <img src="${imageFor(p)}">
+      </div>
+
+      <div>
+
+        <div class="brand">${p.brand}</div>
+
+        <h2>${p.name}</h2>
+
+        <div class="rating">
+          ${stars(p.rating)} ${p.rating}
+        </div>
+
+        <p style="line-height:2;color:#8f7d86">
+          ${p.description}
+        </p>
+
+        <div class="detail-price">
+          ${toman(p.price)}
+        </div>
+
+        <div class="qty">
+          <button onclick="changeTempQty(-1)">−</button>
+          <strong id="tempQty">1</strong>
+          <button onclick="changeTempQty(1)">+</button>
+        </div>
+
+        <button class="primary-btn"
+                onclick="addToCart(${p.id})">
+          افزودن به سبد خرید 🛒
+        </button>
+
+      </div>
+
+    </div>
+
+  `);
+
+  window.tempQty=1;
+
+}
+
+
+function changeTempQty(amount){
+
+  window.tempQty=Math.max(
+    1,
+    (window.tempQty||1)+amount
+  );
+
+  const el=document.getElementById("tempQty");
+
+  if(el) el.textContent=window.tempQty;
+
+}
+
+
+/* =========================
+   CATEGORY
+========================= */
+
+function setCategory(cat,btn){
+
+  currentCategory=cat;
+
+  document
+    .querySelectorAll(".category-card")
+    .forEach(x=>x.classList.remove("active"));
+
+  btn.classList.add("active");
+
+  renderProducts();
+
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+function searchProducts(){
+
+  searchTerm =
+    document
+      .getElementById("searchInput")
+      .value
+      .trim();
+
+  renderProducts();
+
+}
+
+
+/* =========================
+   CART
+========================= */
+
+function addToCart(id){
+
+  const qty=window.tempQty||1;
+
+  const item=cart.find(x=>x.id===id);
+
+  if(item)
+    item.qty+=qty;
+  else
+    cart.push({id,qty});
+
+  save();
+
+  updateCartCount();
+
+  closeModal();
+
+  toast("محصول به سبد خرید اضافه شد 🛒");
+
+}
+
+
+function updateCartCount(){
+
+  const count=cart.reduce(
+    (sum,item)=>sum+item.qty,
+    0
+  );
+
+  document.getElementById("cartCount").textContent=count;
+
+}
+
+
+function openCart(){
+
+  if(!cart.length){
+
+    openModal(`
+      <button class="close" onclick="closeModal()">×</button>
+      <h2 style="color:#9b5b78">سبد خرید</h2>
+      <p>سبد خریدت خالیه 🌷</p>
+    `);
+
+    return;
+
+  }
+
+
+  let total=0;
+
+  const html=cart.map(item=>{
+
+    const p=products.find(x=>x.id===item.id);
+
+    const subtotal=p.price*item.qty;
+
+    total+=subtotal;
+
+    return `
+
+      <div class="cart-item">
+
+        <img src="${imageFor(p)}">
+
+        <div class="cart-info">
+
+          <strong>${p.name}</strong>
+
+          <div style="font-size:12px;color:#8f7d86">
+            ${item.qty} عدد
+          </div>
+
+          <strong>${toman(subtotal)}</strong>
+
+        </div>
+
+        <button class="remove-btn"
+                onclick="removeCart(${p.id)">
+          حذف
+        </button>
+
+      </div>
+
+    `;
+
+  }).join("");
+
+
+  openModal(`
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <h2 style="color:#9b5b78">
+      سبد خرید 🛒
+    </h2>
+
+    ${html}
+
+    <div class="total">
+      <span>مبلغ کل</span>
+      <span>${toman(total)}</span>
+    </div>
+
+    <button class="primary-btn"
+            style="width:100%;margin-top:20px"
+            onclick="checkout()">
+      ادامه و ساخت فاکتور
+    </button>
+
+  `);
+
+}
+
+
+function removeCart(id){
+
+  cart=cart.filter(x=>x.id!==id);
+
+  save();
+
+  updateCartCount();
+
+  openCart();
+
+}
+
+
+/* =========================
+   CHECKOUT
+========================= */
+
+function checkout(){
+
+  if(!currentUser){
+
+    openModal(`
+
+      <button class="close" onclick="closeModal()">×</button>
+
+      <h2 style="color:#9b5b78">
+        ورود لازم است
+      </h2>
+
+      <p>
+        برای ثبت سفارش ابتدا وارد حساب خودت شو.
+      </p>
+
+      <button class="primary-btn"
+              onclick="openLogin()">
+        ورود / ثبت‌نام
+      </button>
+
+    `);
+
+    return;
+
+  }
+
+
+  let total=0;
+
+  cart.forEach(item=>{
+
+    const p=products.find(x=>x.id===item.id);
+
+    total+=p.price*item.qty;
+
+  });
+
+
+  openModal(`
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <h2 style="color:#9b5b78">
+      اطلاعات ارسال و فاکتور
+    </h2>
+
+    <div class="form">
+
+      <input id="customerName"
+             value="${currentUser.name||""}"
+             placeholder="نام و نام خانوادگی">
+
+      <input id="customerPhone"
+             value="${currentUser.phone||""}"
+             placeholder="شماره موبایل">
+
+      <textarea id="customerAddress"
+                placeholder="آدرس کامل">${currentUser.address||""}</textarea>
+
+      <select id="paymentMethod">
+        <option value="درگاه پرداخت">درگاه پرداخت</option>
+        <option value="پرداخت در محل">پرداخت در محل</option>
+      </select>
+
+      <div class="total">
+        <span>مبلغ قابل پرداخت</span>
+        <span>${toman(total)}</span>
+      </div>
+
+      <button class="primary-btn"
+              onclick="submitOrder()">
+        ثبت سفارش و صدور فاکتور
+      </button>
+
+    </div>
+
+  `);
+
+}
+
+
+function submitOrder(){
+
+  const name=
+    document.getElementById("customerName").value.trim();
+
+  const phone=
+    document.getElementById("customerPhone").value.trim();
+
+  const address=
+    document.getElementById("customerAddress").value.trim();
+
+  const payment=
+    document.getElementById("paymentMethod").value;
+
+
+  if(!name || !phone || !address){
+
+    toast("لطفاً همه اطلاعات را کامل کن.");
+
+    return;
+
+  }
+
+
+  let total=0;
+
+  const items=cart.map(item=>{
+
+    const p=products.find(x=>x.id===item.id);
+
+    total+=p.price*item.qty;
+
+    return {
+      id:p.id,
+      name:p.name,
+      price:p.price,
+      qty:item.qty
+    };
+
+  });
+
+
+  const order={
+
+    id:
+      "GD-"+Date.now().toString().slice(-6),
+
+    userId:currentUser.id,
+
+    customer:{
+      name,
+      phone,
+      address
+    },
+
+    items,
+
+    total,
+
+    payment,
+
+    status:"در انتظار بررسی",
+
+    date:new Date().toLocaleString("fa-IR")
+
+  };
+
+
+  orders.push(order);
+
+  currentUser.name=name;
+  currentUser.phone=phone;
+  currentUser.address=address;
+
+  cart=[];
+
+  save();
+
+  updateCartCount();
+
+  showInvoice(order);
+
+}
+
+
+function showInvoice(order){
+
+  openModal(`
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div id="invoice">
+
+      <h2 style="color:#9b5b78">
+        فاکتور گیلدا شاپ 💗
+      </h2>
+
+      <p>
+        شماره سفارش:
+        <strong>${order.id}</strong>
+      </p>
+
+      <p>
+        تاریخ:
+        ${order.date}
+      </p>
+
+      <hr>
+
+      ${order.items.map(item=>`
+
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          padding:8px 0;
+        ">
+
+          <span>
+            ${item.name}
+            × ${item.qty}
+          </span>
+
+          <strong>
+            ${toman(item.price*item.qty)}
+          </strong>
+
+        </div>
+
+      `).join("")}
+
+      <hr>
+
+      <div class="total">
+        <span>مبلغ کل</span>
+        <span>${toman(order.total)}</span>
+      </div>
+
+      <p>
+        وضعیت:
+        <span class="status">
+          ${order.status}
+        </span>
+      </p>
+
+    </div>
+
+    <button class="primary-btn"
+            style="margin-top:15px"
+            onclick="printInvoice()">
+      چاپ فاکتور 🧾
+    </button>
+
+  `);
+
+}
+
+
+function printInvoice(){
+
+  const content=
+    document.getElementById("invoice").innerHTML;
+
+  const win=window.open("","_blank");
+
+  win.document.write(`
+    <html lang="fa" dir="rtl">
+    <head>
+      <title>فاکتور گیلدا شاپ</title>
+      <style>
+        body{
+          font-family:Arial;
+          padding:40px;
+          line-height:2;
+        }
+      </style>
+    </head>
+    <body>${content}</body>
+    </html>
+  `);
+
+  win.document.close();
+
+  win.print();
+
+}
+
+
+/* =========================
+   ACCOUNT
+========================= */
+
+function openAccount(){
+
+  if(currentUser){
+
+    showAccount();
+
+  }else{
+
+    openLogin();
+
+  }
+
+}
+
+
+function openLogin(){
+
+  openModal(`
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div class="login-box"
+         style="margin:0;box-shadow:none;border:0">
+
+      <h2>ورود به گیلدا شاپ 🌷</h2>
+
+      <div class="form">
+
+        <input id="loginPhone"
+               placeholder="شماره موبایل">
+
+        <input id="loginPassword"
+               type="password"
+               placeholder="رمز عبور">
+
+        <button class="primary-btn"
+                onclick="login()">
+          ورود
+        </button>
+
+        <button
+          onclick="openRegister()"
+          style="background:none;color:#d9789d">
+          حساب ندارم؛ ثبت‌نام می‌کنم
+        </button>
+
+      </div>
+
+    </div>
+
+  `);
+
+}
+
+
+function openRegister(){
+
+  openModal(`
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <h2 style="color:#9b5b78">
+      ساخت حساب
+    </h2>
+
+    <div class="form">
+
+      <input id="regName"
+             placeholder="نام و نام خانوادگی">
+
+      <input id="regPhone"
+             placeholder="شماره موبایل">
+
+      <input id="regPassword"
+             type="password"
+             placeholder="رمز عبور">
+
+      <button class="primary-btn"
+              onclick="register()">
+        ثبت‌نام
+      </button>
+
+    </div>
+
+  `);
+
+}
+
+
+function register(){
+
+  const name=
+    document.getElementById("regName").value.trim();
+
+  const phone=
+    document.getElementById("regPhone").value.trim();
+
+  const password=
+    document.getElementById("regPassword").value;
+
+
+  if(!name||!phone||!password){
+
+    toast("همه فیلدها را کامل کن.");
+
+    return;
+
+  }
+
+
+  if(users.some(u=>u.phone===phone)){
+
+    toast("این شماره قبلاً ثبت شده.");
+
+    return;
+
+  }
+
+
+  const user={
+
+    id:"U"+Date.now(),
+
+    name,
+    phone,
+    password,
+    address:""
+
+  };
+
+
+  users.push(user);
+
+  currentUser=user;
+
+  save();
+
+  closeModal();
+
+  toast("حساب با موفقیت ساخته شد 🌷");
+
+}
+
+
+function login(){
+
+  const phone=
+    document.getElementById("loginPhone").value.trim();
+
+  const password=
+    document.getElementById("loginPassword").value;
+
+
+  const user=users.find(
+    u=>u.phone===phone &&
+       u.password===password
+  );
+
+
+  if(!user){
+
+    toast("شماره موبایل یا رمز اشتباه است.");
+
+    return;
+
+  }
+
+
+  currentUser=user;
+
+  save();
+
+  closeModal();
+
+  toast("خوش آمدی 💗");
+
+}
+
+
+function showAccount(){
+
+  const myOrders=
+    orders.filter(
+      o=>o.userId===currentUser.id
+    );
+
+
+  openModal(`
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div class="account-header">
+
+      <h2 style="color:#9b5b78">
+        سلام ${currentUser.name} 🌷
+      </h2>
+
+      <p>
+        شماره موبایل: ${currentUser.phone}
+      </p>
+
+      <button class="small-btn"
+              onclick="logout()">
+        خروج از حساب
+      </button>
+
+    </div>
+
+    <h3>سفارش‌های من</h3>
+
+    ${
+      myOrders.length
+      ? myOrders
+        .slice()
+        .reverse()
+        .map(order=>`
+
+          <div class="order-box">
+
+            <div class="order-top">
+
+              <strong>
+                ${order.id}
+              </strong>
+
+              <span class="status">
+                ${order.status}
+              </span>
+
+            </div>
+
+            <p>
+              تاریخ: ${order.date}
+            </p>
+
+            <p>
+              مبلغ:
+              <strong>${toman(order.total)}</strong>
+            </p>
+
+            <button class="small-btn"
+                    onclick="showInvoiceById('${order.id}')">
+              مشاهده فاکتور
+            </button>
+
+          </div>
+
+        `).join("")
+      : "<p>هنوز سفارشی ثبت نکرده‌ای.</p>"
+    }
+
+  `);
+
+}
+
+
+function showInvoiceById(id){
+
+  const order=orders.find(o=>o.id===id);
+
+  if(order) showInvoice(order);
+
+}
+
+
+function logout(){
+
+  currentUser=null;
+
+  save();
+
+  closeModal();
+
+  toast("از حساب خارج شدی.");
+
+}
+
+
+/* =========================
+   ADMIN
+========================= */
+
+function openAdmin(){
+
+  openModal(`
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <h2 style="color:#9b5b78">
+      ورود مدیریت
+    </h2>
+
+    <div class="form">
+
+      <input id="adminUser"
+             placeholder="نام کاربری">
+
+      <input id="adminPass"
+             type="password"
+             placeholder="رمز عبور">
+
+      <button class="primary-btn"
+              onclick="adminLogin()">
+        ورود به پنل
+      </button>
+
+    </div>
+
+  `);
+
+}
+
+
+function adminLogin(){
+
+  const u=document.getElementById("adminUser").value;
+  const p=document.getElementById("adminPass").value;
+
+  if(u==="admin" && p==="1234"){
+
+    closeModal();
+
+    showAdmin();
+
+  }else{
+
+    toast("اطلاعات مدیریت اشتباه است.");
+
+  }
+
+}
+
+
+function showAdmin(){
+
+  document.getElementById("shopPage").classList.add("hidden");
+
+  document.querySelector("footer").classList.add("hidden");
+
+  const admin=document.createElement("div");
+
+  admin.id="adminPage";
+
+  admin.innerHTML=`
+
+    <div class="admin-layout">
+
+      <aside class="admin-side">
+
+        <h2>گیلدا شاپ</h2>
+
+        <p style="font-size:12px;color:#8f7d86">
+          پنل مدیریت
+        </p>
+
+        <button class="active">
+          📦 سفارش‌ها
+        </button>
+
+        <button onclick="showShop()">
+          🛍️ بازگشت به فروشگاه
+        </button>
+
+      </aside>
+
+      <main class="admin-content">
+
+        <h1>مدیریت سفارش‌ها</h1>
+
+        <div class="stats">
+
+          <div class="stat">
+            <span>کل سفارش‌ها</span>
+            <strong>${orders.length}</strong>
+          </div>
+
+          <div class="stat">
+            <span>سفارش‌های جدید</span>
+            <strong>
+              ${orders.filter(o=>o.status==="در انتظار بررسی").length}
+            </strong>
+          </div>
+
+          <div class="stat">
+            <span>مجموع فروش</span>
+            <strong>
+              ${toman(
+                orders.reduce((s,o)=>s+o.total,0)
+              )}
+            </strong>
+          </div>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+
+              <tr>
+                <th>شماره سفارش</th>
+                <th>مشتری</th>
+                <th>مبلغ</th>
+                <th>تاریخ</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              ${
+                orders.length
+                ?
+                orders.slice().reverse().map(o=>`
+
+                  <tr>
+
+                    <td>
+                      <strong>${o.id}</strong>
+                    </td>
+
+                    <td>
+                      ${o.customer.name}
+                      <br>
+                      ${o.customer.phone}
+                    </td>
+
+                    <td>
+                      ${toman(o.total)}
+                    </td>
+
+                    <td>
+                      ${o.date}
+                    </td>
+
+                    <td>
+
+                      <select
+                        onchange="changeOrderStatus('${o.id}',this.value)">
+
+                        ${[
+                          "در انتظار بررسی",
+                          "تأیید شده",
+                          "در حال آماده‌سازی",
+                          "ارسال شده",
+                          "تحویل داده شده",
+                          "لغو شده"
+                        ].map(status=>`
+
+                          <option
+                            ${o.status===status?"selected":""}>
+                            ${status}
+                          </option>
+
+                        `).join("")}
+
+                      </select>
+
+                    </td>
+
+                    <td class="admin-actions">
+
+                      <button
+                        class="small-btn"
+                        onclick="showInvoiceById('${o.id}')">
+                        فاکتور
+                      </button>
+
+                      <button
+                        class="small-btn"
+                        style="background:#d9536f"
+                        onclick="deleteOrder('${o.id}')">
+                        حذف
+                      </button>
+
+                    </td>
+
+                  </tr>
+
+                `).join("")
+                :
+                `
+                  <tr>
+                    <td colspan="6"
+                        style="text-align:center;padding:40px">
+                      هنوز سفارشی ثبت نشده.
+                    </td>
+                  </tr>
+                `
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  `;
+
+  document.body.prepend(admin);
+
+}
+
+
+function changeOrderStatus(id,status){
+
+  const order=orders.find(o=>o.id===id);
+
+  if(!order)return;
+
+  order.status=status;
+
+  save();
+
+  showAdmin();
+
+  toast("وضعیت سفارش تغییر کرد.");
+
+}
+
+
+function deleteOrder(id){
+
+  if(!confirm("آیا از حذف این سفارش مطمئنی؟"))
+    return;
+
+  orders=orders.filter(o=>o.id!==id);
+
+  save();
+
+  document.getElementById("adminPage")?.remove();
+
+  showAdmin();
+
+}
+
+
+/* =========================
+   NAV
+========================= */
+
+function showShop(){
+
+  document.getElementById("adminPage")?.remove();
+
+  document.getElementById("shopPage")
+    .classList.remove("hidden");
+
+  document.querySelector("footer")
+    .classList.remove("hidden");
+
+  renderProducts();
+
+}
+
+
+document.addEventListener(
+  "keydown",
+  function(e){
+
+    /*
+      برای دسترسی به پنل مدیریت:
+      Ctrl + Shift + A
+    */
+
+    if(e.ctrlKey && e.shiftKey && e.key==="A"){
+
+      openAdmin();
+
+    }
+
+  }
+);
+
+
+/* =========================
+   INIT
+========================= */
+
+renderProducts();
+
+updateCartCount();
+
+</script>
+
+</body>
+</html>
